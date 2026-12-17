@@ -58,6 +58,7 @@ class Player(pygame.sprite.Sprite):
         super().__init__()
         self.image = load_frame(*PLAYER_FRAME)
         self.rect = self.image.get_rect(midbottom=(WIDTH // 2, HEIGHT - 10))
+        self.screen_rect = pygame.Rect(0, 0, WIDTH, HEIGHT)
 
     def update(self, keys):
         """방향키로 기체를 움직이고 화면 밖으로 나가지 않도록 한다."""
@@ -70,7 +71,8 @@ class Player(pygame.sprite.Sprite):
         if keys[pygame.K_DOWN]:
             self.rect.y += PLAYER_SPEED
 
-        self.rect.clamp_ip(pygame.Rect(0, 0, WIDTH, HEIGHT))
+        self.rect.clamp_ip(self.screen_rect)
+
     def shoot(self):
         """플레이어 위쪽 가운데에서 출발하는 총알 하나를 만들어 돌려준다."""
         x = self.rect.centerx
