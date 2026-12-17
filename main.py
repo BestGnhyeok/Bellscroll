@@ -6,7 +6,7 @@ import pygame
 from settings import (
     WIDTH, HEIGHT, FPS, TITLE, HIGHSCORE_FILE,
     ENEMY_SPAWN_MS, START_LIVES, SCORE_PER_ENEMY,
-    WHITE, YELLOW, RED, HUD_SHADE, GAME_OVER_SHADE,
+    WHITE, BLACK, YELLOW, RED, HUD_SHADE, GAME_OVER_SHADE,
 )
 from entities import Background, Player, Enemy
 
@@ -182,6 +182,7 @@ class Game:
         elif self.paused:
             self.draw_pause_menu()
         pygame.display.flip()
+
     def draw_pause_menu(self):
         self.screen.blit(self.dark_shade, (0, 0))
         self.draw_text(
@@ -194,7 +195,8 @@ class Game:
             (self.quit_button, "Quit Game"),
         ):
             pygame.draw.rect(self.screen, WHITE, button, border_radius=6)
-            self.draw_text(label, self.font, (0, 0, 0), center=button.center)
+            self.draw_text(label, self.font, BLACK, center=button.center)
+
     def draw_title(self):
         """시작 화면: 게임 이름, 플레이어 그림, 조작 안내, 깜빡이는 시작 안내."""
         cx = WIDTH // 2
